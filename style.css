@@ -1,0 +1,400 @@
+/* =====================================================
+   Mobilprototyp – byggd för telefon först.
+   På en dator visas appen i en telefonram (390 x 844,
+   samma storlek som en iPhone 14/15).
+   ===================================================== */
+
+/* ===== Färger och mått – ändra här ===== */
+:root {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-bg: #ffffff;
+  --color-bg-alt: #f3f4f6;
+  --color-border: #e5e7eb;
+  --radius: 12px;
+
+  --phone-width: 390px;
+  --phone-height: 844px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+}
+
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.1rem; }
+
+p { margin-bottom: 1em; }
+
+/* ===== Appens skal =====
+   Toppfält – scrollande innehåll – menyrad i botten */
+.phone {
+  position: relative; /* så att samtalsvyn kan läggas ovanpå */
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh; /* tar hänsyn till webbläsarens adressfält på mobil */
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+/* ===== Toppfält ===== */
+.app-header {
+  flex-shrink: 0;
+  padding: 1rem 1.25rem 0.75rem;
+  padding-top: max(1rem, env(safe-area-inset-top));
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.app-title {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+/* ===== Innehåll ===== */
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hero {
+  padding: 2.5rem 1.25rem;
+  background: var(--color-bg-alt);
+  text-align: center;
+}
+
+.hero p {
+  color: var(--color-muted);
+}
+
+.section {
+  padding: 2rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ===== Knappar – minst 44px höga så de är lätta att trycka på ===== */
+.button {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:active {
+  background: var(--color-primary-dark);
+}
+
+.button-full {
+  width: 100%;
+}
+
+/* ===== Kort (staplade under varandra) ===== */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card {
+  padding: 1rem 1.25rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.card p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* ===== Formulär ===== */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.contact-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: var(--radius);
+  font-size: 16px; /* 16px hindrar iPhone från att zooma in */
+  font-family: inherit;
+  margin-bottom: 0.75rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--color-primary);
+  border-color: transparent;
+}
+
+/* ===== Menyrad i botten ===== */
+.tab-bar {
+  flex-shrink: 0;
+  display: flex;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0.5rem 0 0.6rem;
+  font-size: 0.7rem;
+  color: var(--color-muted);
+}
+
+.tab-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.tab:active,
+.tab:focus-visible {
+  color: var(--color-primary);
+}
+
+/* =====================================================
+   Inkommande samtal med bedrägerivarning
+   ===================================================== */
+[hidden] { display: none !important; }
+
+.call-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3.5rem 1.25rem 2.5rem;
+  padding-top: max(3.5rem, env(safe-area-inset-top));
+  padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #fff;
+  text-align: center;
+  animation: slide-up 0.35s ease-out;
+}
+
+.call-status {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.caller-name {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.caller-number {
+  color: #94a3b8;
+}
+
+/* Varningsrutan */
+.fraud-alert {
+  text-align: left;
+  padding: 1rem 1.1rem;
+  background: #fef3c7;
+  color: #78350f;
+  border: 2px solid #f59e0b;
+  border-radius: var(--radius);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.fraud-alert-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  font-size: 1.05rem;
+}
+
+.fraud-alert-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.fraud-alert p {
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.read-more {
+  width: 100%;
+  min-height: 44px;
+  background: #78350f;
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Svara / Lägg på */
+.call-actions {
+  display: flex;
+  justify-content: space-around;
+}
+
+.call-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.call-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  font-size: 1.9rem;
+}
+
+.call-circle.accept  { background: #16a34a; }
+.call-circle.decline { background: #dc2626; transform: rotate(135deg); }
+
+.call-btn:active .call-circle { filter: brightness(0.85); }
+
+/* När samtalet är besvarat: varningen blir lugnare */
+.call-screen.in-call .fraud-alert {
+  animation: none;
+}
+
+/* Läs mer-panelen */
+.risk-sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(0, 0, 0, 0.5);
+  text-align: left;
+}
+
+.risk-sheet-inner {
+  width: 100%;
+  max-height: 85%;
+  overflow-y: auto;
+  padding: 1.5rem 1.25rem;
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-radius: 20px 20px 0 0;
+  animation: slide-up 0.3s ease-out;
+}
+
+.risk-list {
+  list-style: none;
+  margin: 1rem 0;
+}
+
+.risk-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.95rem;
+}
+
+.risk-tip {
+  padding: 0.75rem 1rem;
+  background: #dbeafe;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+
+/* Kort meddelande längst ner */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 90px;
+  transform: translateX(-50%);
+  z-index: 30;
+  padding: 0.6rem 1rem;
+  background: #111827;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6); }
+  50%      { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+}
+
+/* ===== På dator: visa appen i en telefonram ===== */
+@media (min-width: 500px) {
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: #d1d5db;
+  }
+
+  .phone {
+    width: var(--phone-width);
+    height: var(--phone-height);
+    max-height: calc(100vh - 4rem);
+    border: 12px solid #111;
+    border-radius: 48px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  }
+}

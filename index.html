@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viktigt för mobil: sidan använder telefonens riktiga bredd -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <title>Min app</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- .phone = hela "appen". På dator visas den i en telefonram. -->
+  <div class="phone">
+
+    <!-- Toppfält -->
+    <header class="app-header">
+      <h1 class="app-title">Min app</h1>
+    </header>
+
+    <!-- Innehållet som scrollar -->
+    <main class="app-content">
+
+      <section id="hem" class="hero">
+        <h2>Välkommen</h2>
+        <p>En kort mening som beskriver vad appen handlar om.</p>
+        <button type="button" class="button" id="simulate-call">Simulera inkommande samtal</button>
+      </section>
+
+      <section id="om" class="section">
+        <h2>Om</h2>
+        <p>Här kan du skriva lite om projektet och vad det ska lösa.</p>
+      </section>
+
+      <section id="tjanster" class="section">
+        <h2>Tjänster</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Tjänst ett</h3>
+            <p>Kort beskrivning av den första tjänsten.</p>
+          </article>
+          <article class="card">
+            <h3>Tjänst två</h3>
+            <p>Kort beskrivning av den andra tjänsten.</p>
+          </article>
+          <article class="card">
+            <h3>Tjänst tre</h3>
+            <p>Kort beskrivning av den tredje tjänsten.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="kontakt" class="section">
+        <h2>Kontakt</h2>
+        <form class="contact-form">
+          <label for="namn">Namn</label>
+          <input type="text" id="namn" name="namn">
+
+          <label for="epost">E-post</label>
+          <input type="email" id="epost" name="epost">
+
+          <label for="meddelande">Meddelande</label>
+          <textarea id="meddelande" name="meddelande" rows="4"></textarea>
+
+          <button type="submit" class="button button-full">Skicka</button>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- Menyrad i botten, som i en app -->
+    <nav class="tab-bar">
+      <a href="#hem" class="tab">
+        <span class="tab-icon">🏠</span>
+        <span>Hem</span>
+      </a>
+      <a href="#om" class="tab">
+        <span class="tab-icon">ℹ️</span>
+        <span>Om</span>
+      </a>
+      <a href="#tjanster" class="tab">
+        <span class="tab-icon">⭐</span>
+        <span>Tjänster</span>
+      </a>
+      <a href="#kontakt" class="tab">
+        <span class="tab-icon">✉️</span>
+        <span>Kontakt</span>
+      </a>
+    </nav>
+
+    <!-- ===== Inkommande samtal med bedrägerivarning ===== -->
+    <div class="call-screen" id="call-screen" hidden>
+
+      <div class="call-top">
+        <p class="call-status" id="call-status">Inkommande samtal …</p>
+        <h2 class="caller-name">Okänt nummer</h2>
+        <p class="caller-number">+46 8 123 45 67</p>
+      </div>
+
+      <div class="fraud-alert" role="alert">
+        <div class="fraud-alert-head">
+          <span class="fraud-alert-icon" aria-hidden="true">⚠️</span>
+          <strong>Varning: möjligt bedrägeri</strong>
+        </div>
+        <p id="fraud-text">
+          Det här numret har rapporterats av andra användare. Lämna aldrig ut
+          koder, lösenord eller kortuppgifter i telefon.
+        </p>
+        <button type="button" class="read-more" id="read-more">Läs mer om riskerna</button>
+      </div>
+
+      <div class="call-actions">
+        <button type="button" class="call-btn" id="decline">
+          <span class="call-circle decline" aria-hidden="true">📞</span>
+          <span>Lägg på</span>
+        </button>
+        <button type="button" class="call-btn" id="accept">
+          <span class="call-circle accept" aria-hidden="true">📞</span>
+          <span>Svara</span>
+        </button>
+      </div>
+
+      <!-- Läs mer: glider upp över samtalsvyn -->
+      <div class="risk-sheet" id="risk-sheet" hidden>
+        <div class="risk-sheet-inner">
+          <h3>Så känner du igen bedrägerier</h3>
+          <ul class="risk-list">
+            <li><strong>Brådska och press.</strong> Bedragare vill att du ska agera direkt, innan du hinner tänka.</li>
+            <li><strong>De ber om koder.</strong> Banker och myndigheter ber aldrig om koder, lösenord eller att du ska legitimera dig åt någon annan.</li>
+            <li><strong>Falsk avsändare.</strong> Numret som visas kan vara förfalskat och se ut att komma från en bank eller myndighet.</li>
+            <li><strong>Pengar ska "säkras".</strong> Ingen seriös aktör ber dig flytta pengar till ett "säkert konto".</li>
+          </ul>
+          <p class="risk-tip">Osäker? Lägg på och ring själv upp på ett nummer du vet är rätt.</p>
+          <button type="button" class="button button-full" id="close-sheet">Tillbaka till samtalet</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Kort bekräftelse efter avslutat samtal -->
+    <div class="toast" id="toast" hidden></div>
+
+  </div>
+
+  <script>
+    // ===== Samtalsprototyp med bedrägerivarning =====
+
+    const callScreen = document.getElementById("call-screen");
+    const callStatus = document.getElementById("call-status");
+    const fraudText  = document.getElementById("fraud-text");
+    const acceptBtn  = document.getElementById("accept");
+    const declineBtn = document.getElementById("decline");
+    const readMore   = document.getElementById("read-more");
+    const riskSheet  = document.getElementById("risk-sheet");
+    const closeSheet = document.getElementById("close-sheet");
+    const toast      = document.getElementById("toast");
+    const simulate   = document.getElementById("simulate-call");
+
+    const WARNING_BEFORE =
+      "Det här numret har rapporterats av andra användare. Lämna aldrig ut " +
+      "koder, lösenord eller kortuppgifter i telefon.";
+    const WARNING_DURING =
+      "Kom ihåg: om någon ber om koder eller att du ska flytta pengar, lägg på direkt.";
+
+    let timer = null;
+
+    // Visa ett inkommande samtal
+    function showCall() {
+      clearInterval(timer);
+      callScreen.classList.remove("in-call");
+      callStatus.textContent = "Inkommande samtal …";
+      fraudText.textContent = WARNING_BEFORE;
+      acceptBtn.hidden = false;
+      riskSheet.hidden = true;
+      callScreen.hidden = false;
+    }
+
+    // Svara: samtalet pågår, varningen ligger kvar som påminnelse
+    function answerCall() {
+      callScreen.classList.add("in-call");
+      acceptBtn.hidden = true;
+      fraudText.textContent = WARNING_DURING;
+
+      let seconds = 0;
+      callStatus.textContent = "Pågående samtal · 0:00";
+      timer = setInterval(() => {
+        seconds++;
+        const m = Math.floor(seconds / 60);
+        const s = String(seconds % 60).padStart(2, "0");
+        callStatus.textContent = `Pågående samtal · ${m}:${s}`;
+      }, 1000);
+    }
+
+    // Lägg på
+    function endCall() {
+      clearInterval(timer);
+      callScreen.hidden = true;
+      showToast("Samtalet avslutades");
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 2500);
+    }
+
+    acceptBtn.addEventListener("click", answerCall);
+    declineBtn.addEventListener("click", endCall);
+    readMore.addEventListener("click", () => { riskSheet.hidden = false; });
+    closeSheet.addEventListener("click", () => { riskSheet.hidden = true; });
+    simulate.addEventListener("click", showCall);
+
+    // Samtalet kommer in automatiskt en sekund efter att sidan öppnats
+    setTimeout(showCall, 1000);
+  </script>
+</body>
+</html>
