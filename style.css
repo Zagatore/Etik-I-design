@@ -9,7 +9,9 @@
   --color-primary: #2563eb;
   --color-primary-dark: #1d4ed8;
   --color-text: #1f2937;
-  --color-muted: #6b7280;
+  --color-muted: #4b5563;   /* WCAG 1.4.3: minst 4,5:1 även mot ljusgrå bakgrund */
+  --color-border-strong: #6b7280; /* WCAG 1.4.11: ramar på fält minst 3:1 */
+  --color-focus: #1d4ed8;
   --color-bg: #ffffff;
   --color-bg-alt: #f3f4f6;
   --color-border: #e5e7eb;
@@ -119,54 +121,6 @@ p { margin-bottom: 1em; }
 
 .button-full {
   width: 100%;
-}
-
-/* ===== Kort (staplade under varandra) ===== */
-.cards {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.card {
-  padding: 1rem 1.25rem;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-}
-
-.card p {
-  margin: 0;
-  color: var(--color-muted);
-}
-
-/* ===== Formulär ===== */
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.contact-form label {
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #d1d5db;
-  border-radius: var(--radius);
-  font-size: 16px; /* 16px hindrar iPhone från att zooma in */
-  font-family: inherit;
-  margin-bottom: 0.75rem;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  outline: 2px solid var(--color-primary);
-  border-color: transparent;
 }
 
 /* ===== Menyrad i botten ===== */
@@ -363,7 +317,7 @@ p { margin-bottom: 1em; }
   width: 100%;
   margin-bottom: 1rem;
   padding: 0.75rem;
-  border: 2px solid var(--color-border);
+  border: 2px solid var(--color-border-strong);
   border-radius: var(--radius);
   font-family: inherit;
   font-size: 16px;
@@ -371,7 +325,6 @@ p { margin-bottom: 1em; }
 }
 
 .check-text:focus {
-  outline: none;
   border-color: var(--color-primary);
 }
 
@@ -543,7 +496,7 @@ p { margin-bottom: 1em; }
   position: relative;
   width: 52px;
   height: 32px;
-  background: #cbd5e1;
+  background: #6b7280;
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.2s;
@@ -628,7 +581,7 @@ p { margin-bottom: 1em; }
   color: #78350f;
   border: 2px solid #f59e0b;
   border-radius: var(--radius);
-  animation: pulse 2s ease-in-out infinite;
+  animation: pulse 2s ease-in-out 2; /* WCAG 2.2.2: rörelsen slutar efter 4 s */
 }
 
 .fraud-alert-head {
@@ -757,7 +710,9 @@ p { margin-bottom: 1em; }
   color: #fff;
   border-radius: 999px;
   font-size: 0.9rem;
-  white-space: nowrap;
+  text-align: center;
+  width: max-content;
+  max-width: calc(100% - 2rem);
 }
 
 /* =====================================================
@@ -895,7 +850,7 @@ p { margin-bottom: 1em; }
   width: 44px;
   height: 44px;
   margin-bottom: 0.25rem;
-  background: #9ca3af;
+  background: #6b7280;
   color: #fff;
   border-radius: 50%;
   font-weight: 700;
@@ -1080,6 +1035,437 @@ p { margin-bottom: 1em; }
 @keyframes pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6); }
   50%      { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+}
+
+/* =====================================================
+   Högriskbetalning med paus (riktlinje 3)
+   ===================================================== */
+.pay-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pay-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+}
+
+.pay-scenario {
+  padding: 0.75rem 1rem;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.pay-fields {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.pay-field {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pay-field:last-child { border-bottom: none; }
+
+.pay-field dt { color: var(--color-muted); }
+
+.pay-field dd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.pay-field dd span {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.pay-amount { font-size: 1.25rem; }
+
+.pause-head {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.pause-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.75rem;
+  background: #fef3c7;
+  color: #b45309;
+  border-radius: 50%;
+}
+
+.pause-icon svg { width: 32px; height: 32px; }
+
+.pause-head p { color: var(--color-muted); }
+
+.alert-svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: #b45309;
+}
+
+.pause-reasons {
+  margin: 0.25rem 0 0.75rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+.pause-reasons li { margin-bottom: 0.35rem; }
+
+.ask-head {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.ask-head h2 { margin: 0.5rem 0 0; }
+.ask-head p  { color: var(--color-muted); font-size: 0.9rem; }
+
+.ask-avatar {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  font-size: 1.5rem;
+}
+
+.bubble-out {
+  margin-left: auto;
+  margin-bottom: 0.75rem;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 18px 18px 4px 18px;
+}
+
+.check-loading p { margin: 0; }
+
+#ask-waiting { padding: 1.5rem 0; }
+
+.ask-reply {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+/* =====================================================
+   Uppläsning (riktlinje 5)
+   ===================================================== */
+.alert-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.alert-actions .read-more { flex: 1; }
+
+.speak-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  background: transparent;
+  color: inherit;
+  border: 2px solid currentColor;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.speak-btn svg { width: 20px; height: 20px; }
+
+.speak-light {
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+}
+
+.speak-btn.speaking {
+  background: currentColor;
+}
+
+.speak-btn.speaking svg,
+.speak-btn.speaking .speak-label {
+  color: #fff;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sheet-head .speak-light { margin-bottom: 0; }
+
+/* =====================================================
+   Lär dig – bedrägerier i telefonen (riktlinje 2)
+   ===================================================== */
+.tab-check-circle + span { white-space: nowrap; }
+
+.rules-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap; /* knappen hamnar under listan när det är trångt */
+  margin: 1rem 0 1.25rem;
+  padding: 0.9rem 1.1rem;
+  background: #dbeafe;
+  color: #1e3a8a;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.rules-list { margin-left: 1.2rem; flex: 1 1 11rem; }
+.rules-list li { margin-bottom: 0.2rem; }
+
+.rules-box .speak-light { margin-bottom: 0; color: #1e3a8a; }
+
+.learn-card {
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.learn-card summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 64px;
+  padding: 0.85rem 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.learn-card summary::-webkit-details-marker { display: none; }
+
+.learn-card summary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+  border-radius: var(--radius);
+}
+
+.learn-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: #fef3c7;
+  color: #b45309;
+  border-radius: 50%;
+}
+
+.learn-icon svg { width: 24px; height: 24px; }
+
+.learn-sum {
+  flex: 1;
+  min-width: 0; /* WCAG 1.4.10: texten bryts i stället för att trycka ut pilen */
+  overflow-wrap: break-word;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  line-height: 1.3;
+}
+
+.learn-sum strong { font-size: 1.05rem; }
+
+/* Jämförelsen med dörren – alltid synlig */
+.learn-analogy {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.analogy-icon {
+  flex-shrink: 0;
+  display: flex;
+  margin-top: 1px;
+}
+
+.analogy-icon svg { width: 18px; height: 18px; }
+
+.learn-chevron {
+  flex-shrink: 0;
+  color: var(--color-muted);
+  transition: transform 0.2s;
+}
+
+.learn-chevron svg { width: 22px; height: 22px; display: block; }
+
+.learn-card details[open] .learn-chevron { transform: rotate(180deg); }
+
+.learn-content {
+  padding: 0 1rem;
+}
+
+/* Hur det kan låta i telefonen */
+.learn-quote {
+  max-width: 90%;
+  margin: 0 0 0.5rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--color-bg-alt);
+  border-radius: 16px 16px 16px 4px;
+  font-style: italic;
+}
+
+.learn-sub {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0.3rem;
+  font-size: 0.95rem;
+}
+
+.learn-sub::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.learn-sub.warn::before { background: #dc2626; }
+.learn-sub.do::before   { background: #16a34a; }
+
+.learn-list { margin-left: 1.2rem; }
+.learn-list li { margin-bottom: 0.2rem; }
+
+.learn-do { margin: 0; font-weight: 600; }
+
+.learn-card details > .speak-btn {
+  margin: 0.75rem 1rem 1rem;
+}
+
+/* ===== Beskrivningen under Välkommen ===== */
+.hero { min-height: 100%; } /* fyller hela startsidan */
+
+.hero .about-list {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding-left: 1.2rem;
+  text-align: left;
+  color: var(--color-text);
+}
+
+.hero .about-list li { margin-bottom: 0.35rem; }
+
+.hero .about-note {
+  margin-bottom: 1.25rem;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Banken i pausen vid högriskbetalning */
+.pay-contacts { margin-bottom: 0; }
+
+.contact-avatar.bank-svg {
+  background: #e0e7ff;
+  color: #1e3a8a;
+}
+
+.contact-avatar.bank-svg svg { width: 22px; height: 22px; }
+
+/* Ring banken och meddela Son */
+.notify-row {
+  margin: 1rem 0 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.notify-preview {
+  margin-bottom: 1rem;
+}
+
+#bank-sheet .button + .button { margin-top: 0.5rem; }
+
+.pay-notified {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.85rem;
+  background: #dcfce7;
+  color: #14532d;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pay-notified svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+/* =====================================================
+   Tillgänglighet (WCAG 2.2 AA)
+   ===================================================== */
+
+/* 2.4.7 / 2.4.13 Tydlig fokusmarkering för tangentbord */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Dialoger och rubriker som får fokus av koden behöver ingen ram */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.call-screen :focus-visible,
+.toast :focus-visible {
+  outline-color: #fff;
+}
+
+.fraud-alert :focus-visible {
+  outline-color: #1e293b;
+}
+
+/* Text som bara läses av skärmläsare */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 2.3.3 Mindre rörelse för den som valt det i telefonen */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .spinner {
+    animation: spin 1.5s linear infinite !important;
+  }
 }
 
 /* ===== På dator: visa appen i en telefonram ===== */

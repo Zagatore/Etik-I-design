@@ -5,7 +5,7 @@
   <!-- Viktigt för mobil: sidan använder telefonens riktiga bredd -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#2563eb">
-  <title>Min app</title>
+  <title>Min app – skydd mot telefonbedrägerier</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
     <!-- Toppfält -->
     <header class="app-header">
       <button type="button" class="header-back" id="header-back" aria-label="Till startsidan" hidden>‹</button>
-      <h1 class="app-title" id="app-title">Min app</h1>
+      <h1 class="app-title" id="app-title" tabindex="-1">Min app</h1>
     </header>
 
     <!-- Startsidan och vyerna från menyraden ligger här -->
@@ -27,50 +27,18 @@
 
       <section id="hem" class="hero">
         <h2>Välkommen</h2>
-        <p>En kort mening som beskriver vad appen handlar om.</p>
+        <p>Appen skyddar dig mot bedrägerier i telefonen. Den varnar dig innan du svarar eller klickar.</p>
+        <ul class="about-list">
+          <li>Förklarar varför ett samtal eller sms verkar misstänkt.</li>
+          <li>Pausar riskfyllda betalningar så att du hinner tänka.</li>
+          <li>Gör det lätt att fråga någon du litar på.</li>
+        </ul>
+        <p class="about-note">Du bestämmer alltid själv.</p>
         <div class="hero-actions">
           <button type="button" class="button" id="simulate-call">Simulera inkommande samtal</button>
           <button type="button" class="button" id="simulate-sms">Simulera inkommande sms</button>
+          <button type="button" class="button" id="simulate-pay">Simulera högriskbetalning</button>
         </div>
-      </section>
-
-      <section id="om" class="section">
-        <h2>Om</h2>
-        <p>Här kan du skriva lite om projektet och vad det ska lösa.</p>
-      </section>
-
-      <section id="tjanster" class="section">
-        <h2>Tjänster</h2>
-        <div class="cards">
-          <article class="card">
-            <h3>Tjänst ett</h3>
-            <p>Kort beskrivning av den första tjänsten.</p>
-          </article>
-          <article class="card">
-            <h3>Tjänst två</h3>
-            <p>Kort beskrivning av den andra tjänsten.</p>
-          </article>
-          <article class="card">
-            <h3>Tjänst tre</h3>
-            <p>Kort beskrivning av den tredje tjänsten.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="kontakt" class="section">
-        <h2>Kontakt</h2>
-        <form class="contact-form">
-          <label for="namn">Namn</label>
-          <input type="text" id="namn" name="namn">
-
-          <label for="epost">E-post</label>
-          <input type="email" id="epost" name="epost">
-
-          <label for="meddelande">Meddelande</label>
-          <textarea id="meddelande" name="meddelande" rows="4"></textarea>
-
-          <button type="submit" class="button button-full">Skicka</button>
-        </form>
       </section>
 
     </main>
@@ -126,8 +94,8 @@
             </li>
           </ul>
 
-          <h3 class="group-title">Eller klistra in ett meddelande</h3>
-          <textarea class="check-text" id="check-text" rows="3"
+          <h3 class="group-title" id="check-text-label">Eller klistra in ett meddelande</h3>
+          <textarea class="check-text" id="check-text" aria-labelledby="check-text-label" rows="3"
             placeholder="Klistra in text, en länk eller ett nummer …"></textarea>
 
           <button type="button" class="button button-full" id="check-start" disabled>Starta kontroll</button>
@@ -147,6 +115,10 @@
             <p id="result-summary"></p>
             <ul class="result-reasons" id="result-reasons"></ul>
           </div>
+          <button type="button" class="speak-btn speak-light" data-speak="#result-badge, #result-title, #result-summary, #result-reasons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+            <span class="speak-label">Läs upp</span>
+          </button>
           <p class="result-disclaimer">
             Kontrollen är ett stöd, inte en garanti. Känns något fel, lita på din magkänsla.
           </p>
@@ -156,6 +128,133 @@
             <button type="button" class="button button-full button-ghost" id="check-again">Kolla något annat</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== Vy: Lär dig (riktlinje 2) =====
+         Bara telefonbedrägerier. Varje exempel jämförs med ett bedrägeri
+         vid dörren, som den äldre målgruppen redan känner igen. -->
+    <section class="view" id="view-lar" hidden>
+      <div class="view-inner">
+        <h2>Bedrägerier i telefonen</h2>
+        <p class="view-lead">De liknar bedrägerierna vid dörren.</p>
+
+        <div class="rules-box" id="learn-rules">
+          <ol class="rules-list">
+            <li>Ta det lugnt.</li>
+            <li>Fråga någon du litar på.</li>
+            <li>Ring själv upp.</li>
+          </ol>
+          <button type="button" class="speak-btn speak-light" data-speak="#learn-rules ol">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+            <span class="speak-label">Läs upp</span>
+          </button>
+        </div>
+
+        <article class="learn-card" id="learn-bank">
+          <details>
+            <summary>
+              <span class="learn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <span class="learn-sum">
+                <strong>Falsk bankman</strong>
+                <span class="learn-analogy"><span class="analogy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12" r="1" fill="currentColor"/></svg></span><span class="analogy-text">Som dörrknackaren som säger att han är från elbolaget.</span></span>
+              </span>
+              <span class="learn-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="learn-content">
+              <p class="learn-quote">”Jag ringer från banken. Ditt konto är i fara.”</p>
+              <h3 class="learn-sub warn">Tecken</h3>
+              <ul class="learn-list">
+              <li>Ber om BankID eller kod.</li>
+              <li>Det är bråttom.</li>
+              </ul>
+              <h3 class="learn-sub do">Gör så här</h3>
+              <p class="learn-do">Lägg på. Ring banken själv.</p>
+            </div>
+            <button type="button" class="speak-btn speak-light" data-speak="#learn-bank .learn-sum strong, #learn-bank .analogy-text, #learn-bank .learn-content">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <span class="speak-label">Läs upp</span>
+            </button>
+          </details>
+        </article>
+        <article class="learn-card" id="learn-vinst">
+          <details>
+            <summary>
+              <span class="learn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <span class="learn-sum">
+                <strong>Falsk vinst</strong>
+                <span class="learn-analogy"><span class="analogy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12" r="1" fill="currentColor"/></svg></span><span class="analogy-text">Som dammsugarförsäljaren med ”gratis visning”.</span></span>
+              </span>
+              <span class="learn-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="learn-content">
+              <p class="learn-quote">”Grattis, du har vunnit! Bekräfta bara med BankID.”</p>
+              <h3 class="learn-sub warn">Tecken</h3>
+              <ul class="learn-list">
+              <li>Du har vunnit utan att tävla.</li>
+              <li>Du ska bestämma direkt.</li>
+              </ul>
+              <h3 class="learn-sub do">Gör så här</h3>
+              <p class="learn-do">Säg nej tack och lägg på.</p>
+            </div>
+            <button type="button" class="speak-btn speak-light" data-speak="#learn-vinst .learn-sum strong, #learn-vinst .analogy-text, #learn-vinst .learn-content">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <span class="speak-label">Läs upp</span>
+            </button>
+          </details>
+        </article>
+        <article class="learn-card" id="learn-paket">
+          <details>
+            <summary>
+              <span class="learn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+              <span class="learn-sum">
+                <strong>Bluff-sms om avgift</strong>
+                <span class="learn-analogy"><span class="analogy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12" r="1" fill="currentColor"/></svg></span><span class="analogy-text">Som hantverkaren som vill ha betalt i förskott.</span></span>
+              </span>
+              <span class="learn-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="learn-content">
+              <p class="learn-quote">”Ditt paket väntar. Betala 29 kr här.”</p>
+              <h3 class="learn-sub warn">Tecken</h3>
+              <ul class="learn-list">
+              <li>Okänd avsändare med länk.</li>
+              <li>Du ska betala snabbt.</li>
+              </ul>
+              <h3 class="learn-sub do">Gör så här</h3>
+              <p class="learn-do">Klicka inte. Kolla i företagets egen app.</p>
+            </div>
+            <button type="button" class="speak-btn speak-light" data-speak="#learn-paket .learn-sum strong, #learn-paket .analogy-text, #learn-paket .learn-content">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <span class="speak-label">Läs upp</span>
+            </button>
+          </details>
+        </article>
+        <article class="learn-card" id="learn-mamma">
+          <details>
+            <summary>
+              <span class="learn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+              <span class="learn-sum">
+                <strong>”Hej mamma”</strong>
+                <span class="learn-analogy"><span class="analogy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12" r="1" fill="currentColor"/></svg></span><span class="analogy-text">Som en främling vid dörren som säger att ditt barn skickat hen.</span></span>
+              </span>
+              <span class="learn-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </summary>
+            <div class="learn-content">
+              <p class="learn-quote">”Hej mamma, jag har nytt nummer. Kan du swisha?”</p>
+              <h3 class="learn-sub warn">Tecken</h3>
+              <ul class="learn-list">
+              <li>Okänt nummer.</li>
+              <li>Behöver pengar snabbt.</li>
+              </ul>
+              <h3 class="learn-sub do">Gör så här</h3>
+              <p class="learn-do">Ring ditt barns vanliga nummer.</p>
+            </div>
+            <button type="button" class="speak-btn speak-light" data-speak="#learn-mamma .learn-sum strong, #learn-mamma .analogy-text, #learn-mamma .learn-content">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <span class="speak-label">Läs upp</span>
+            </button>
+          </details>
+        </article>
       </div>
     </section>
 
@@ -197,19 +296,25 @@
           <li class="settings-row">
             <label class="switch-row">
               <span class="row-text"><strong>Varna vid misstänkta samtal</strong><span>Visar en varning innan du svarar</span></span>
-              <input type="checkbox" class="switch" data-off-class="no-call-warn" checked>
+              <input type="checkbox" role="switch" class="switch" data-off-class="no-call-warn" checked>
             </label>
           </li>
           <li class="settings-row">
             <label class="switch-row">
               <span class="row-text"><strong>Varna vid misstänkta sms</strong><span>Markerar notisen och meddelandet</span></span>
-              <input type="checkbox" class="switch" data-off-class="no-sms-warn" checked>
+              <input type="checkbox" role="switch" class="switch" data-off-class="no-sms-warn" checked>
             </label>
           </li>
           <li class="settings-row">
             <label class="switch-row">
               <span class="row-text"><strong>Blockera misstänkta länkar</strong><span>Länken går inte att öppna förrän du godkänt</span></span>
-              <input type="checkbox" class="switch" data-off-class="no-link-block" checked>
+              <input type="checkbox" role="switch" class="switch" data-off-class="no-link-block" checked>
+            </label>
+          </li>
+          <li class="settings-row">
+            <label class="switch-row">
+              <span class="row-text"><strong>Pausa riskfyllda betalningar</strong><span>Ger dig tid att tänka och fråga någon du litar på</span></span>
+              <input type="checkbox" role="switch" class="switch" id="setting-pay-pause" checked>
             </label>
           </li>
         </ul>
@@ -219,7 +324,7 @@
           <li class="settings-row">
             <label class="switch-row">
               <span class="row-text"><strong>Meddela automatiskt vid hög risk</strong><span>Din betrodda person får en notis</span></span>
-              <input type="checkbox" class="switch">
+              <input type="checkbox" role="switch" class="switch">
             </label>
           </li>
         </ul>
@@ -229,7 +334,7 @@
           <li class="settings-row">
             <label class="switch-row">
               <span class="row-text"><strong>Dela anonym statistik</strong><span>Hjälper oss förbättra varningarna. Av som standard.</span></span>
-              <input type="checkbox" class="switch">
+              <input type="checkbox" role="switch" class="switch">
             </label>
           </li>
         </ul>
@@ -239,7 +344,7 @@
           <li class="settings-row">
             <label class="switch-row">
               <span class="row-text"><strong>Större text</strong><span>Gör all text i appen större</span></span>
-              <input type="checkbox" class="switch" id="setting-large-text">
+              <input type="checkbox" role="switch" class="switch" id="setting-large-text">
             </label>
           </li>
         </ul>
@@ -249,10 +354,15 @@
     </div><!-- /.app-body -->
 
     <!-- Menyrad i botten, som i en app -->
-    <nav class="tab-bar">
-      <button type="button" class="tab" data-view="profil">
-        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        <span>Profil</span>
+    <nav class="tab-bar" aria-label="Huvudmeny">
+      <button type="button" class="tab active" data-view="" aria-current="page">
+        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></svg>
+        <span>Hem</span>
+      </button>
+
+      <button type="button" class="tab" data-view="lar">
+        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+        <span>Lär dig</span>
       </button>
 
       <!-- Mittknappen: starta en egen kontroll när appen inte varnat -->
@@ -263,6 +373,11 @@
         <span>Kolla bedrägeri</span>
       </button>
 
+      <button type="button" class="tab" data-view="profil">
+        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Profil</span>
+      </button>
+
       <button type="button" class="tab" data-view="installningar">
         <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Inställningar</span>
@@ -270,24 +385,30 @@
     </nav>
 
     <!-- ===== Inkommande samtal med bedrägerivarning ===== -->
-    <div class="call-screen" id="call-screen" hidden>
+    <div class="call-screen" id="call-screen" role="dialog" aria-modal="true" aria-labelledby="call-status caller-name" data-close="decline" hidden>
 
       <div class="call-top">
         <p class="call-status" id="call-status">Inkommande samtal …</p>
-        <h2 class="caller-name">Okänt nummer</h2>
+        <h2 class="caller-name" id="caller-name">Okänt nummer</h2>
         <p class="caller-number">+46 8 123 45 67</p>
       </div>
 
       <div class="fraud-alert" role="alert">
         <div class="fraud-alert-head">
-          <span class="fraud-alert-icon" aria-hidden="true">⚠️</span>
-          <strong>Varning: möjligt bedrägeri</strong>
+          <svg class="alert-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm1 15h-2v2h2v-2zm0-8h-2v6h2V9z"/></svg>
+          <strong id="call-alert-title">Varning: möjligt bedrägeri</strong>
         </div>
         <p id="fraud-text">
           Det här numret har rapporterats av andra användare. Lämna aldrig ut
           koder, lösenord eller kortuppgifter i telefon.
         </p>
-        <button type="button" class="read-more" id="read-more">Läs mer om riskerna</button>
+        <div class="alert-actions">
+          <button type="button" class="speak-btn" data-speak="#call-alert-title, #fraud-text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+            <span class="speak-label">Läs upp</span>
+          </button>
+          <button type="button" class="read-more" id="read-more">Läs mer om riskerna</button>
+        </div>
       </div>
 
       <div class="call-actions">
@@ -306,9 +427,15 @@
       </div>
 
       <!-- Läs mer: glider upp över samtalsvyn -->
-      <div class="risk-sheet" id="risk-sheet" hidden>
+      <div class="risk-sheet" id="risk-sheet" role="dialog" aria-modal="true" aria-labelledby="risk-title" data-close="close-sheet" hidden>
         <div class="risk-sheet-inner">
-          <h3>Så känner du igen bedrägerier</h3>
+          <div class="sheet-head">
+            <h3 id="risk-title">Så känner du igen bedrägerier</h3>
+            <button type="button" class="speak-btn speak-light" data-speak="#risk-sheet .risk-list, #risk-sheet .risk-tip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <span class="speak-label">Läs upp</span>
+            </button>
+          </div>
           <ul class="risk-list">
             <li><strong>Brådska och press.</strong> Bedragare vill att du ska agera direkt, innan du hinner tänka.</li>
             <li><strong>De ber om koder.</strong> Banker och myndigheter ber aldrig om koder, lösenord eller att du ska legitimera dig åt någon annan.</li>
@@ -331,20 +458,20 @@
       </span>
       <span class="notif-body">
         <span class="notif-top"><strong>Meddelanden</strong><span>nu</span></span>
-        <span class="notif-flag">⚠️ Möjligt bedrägeri</span>
+        <span class="notif-flag"><span aria-hidden="true">⚠️</span> Möjligt bedrägeri</span>
         <span class="notif-sender">+46 70 123 45 67</span>
         <span class="notif-text">Ditt paket kunde inte levereras. Betala tullavgift 29 kr …</span>
       </span>
     </button>
 
     <!-- Själva meddelandet -->
-    <div class="msg-screen" id="msg-screen" hidden>
+    <div class="msg-screen" id="msg-screen" role="dialog" aria-modal="true" aria-labelledby="msg-title" data-close="msg-back" hidden>
 
       <header class="msg-header">
         <button type="button" class="msg-back" id="msg-back" aria-label="Tillbaka">‹</button>
         <div class="msg-contact">
           <span class="msg-avatar" aria-hidden="true">?</span>
-          <span class="msg-name">+46 70 123 45 67</span>
+          <span class="msg-name" id="msg-title">+46 70 123 45 67</span>
           <span class="msg-sub">Okänd avsändare</span>
         </div>
       </header>
@@ -352,14 +479,20 @@
       <div class="msg-body">
         <div class="fraud-alert msg-alert" role="alert">
           <div class="fraud-alert-head">
-            <span class="fraud-alert-icon" aria-hidden="true">⚠️</span>
-            <strong>Varning: troligt bluffsms</strong>
+            <svg class="alert-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm1 15h-2v2h2v-2zm0-8h-2v6h2V9z"/></svg>
+            <strong id="msg-alert-title">Varning: troligt bluffsms</strong>
           </div>
-          <p>
+          <p id="msg-alert-text">
             Meddelandet liknar kända bedrägerier om paketleveranser. Vi har
             blockerat länken. Ange aldrig kortuppgifter eller BankID via en länk i sms.
           </p>
-          <button type="button" class="read-more" id="msg-read-more">Läs mer om riskerna</button>
+          <div class="alert-actions">
+            <button type="button" class="speak-btn" data-speak="#msg-alert-title, #msg-alert-text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <span class="speak-label">Läs upp</span>
+            </button>
+            <button type="button" class="read-more" id="msg-read-more">Läs mer om riskerna</button>
+          </div>
         </div>
 
         <p class="msg-time">Idag 14:32</p>
@@ -381,9 +514,15 @@
       </div>
 
       <!-- Läs mer: glider upp över meddelandet -->
-      <div class="risk-sheet" id="msg-sheet" hidden>
+      <div class="risk-sheet" id="msg-sheet" role="dialog" aria-modal="true" aria-labelledby="msg-sheet-title" data-close="msg-close-sheet" hidden>
         <div class="risk-sheet-inner">
-          <h3>Så känner du igen bluffsms</h3>
+          <div class="sheet-head">
+            <h3 id="msg-sheet-title">Så känner du igen bluffsms</h3>
+            <button type="button" class="speak-btn speak-light" data-speak="#msg-sheet .risk-list, #msg-sheet .risk-tip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <span class="speak-label">Läs upp</span>
+            </button>
+          </div>
           <ul class="risk-list">
             <li><strong>Okänd avsändare med länk.</strong> Seriösa företag skickar sällan betallänkar från vanliga mobilnummer.</li>
             <li><strong>Brådska.</strong> "Inom 24 timmar" ska stressa dig att klicka innan du hinner tänka.</li>
@@ -397,10 +536,172 @@
 
     </div>
 
+    <!-- ===== Högriskbetalning med paus och anhörigkontakt =====
+         Riktlinje 3: designfriktion före ett högriskköp. Användaren
+         kan fråga en förvald betrodd person, men bestämmer alltid själv. -->
+    <div class="msg-screen pay-screen" id="pay-screen" role="dialog" aria-modal="true" aria-labelledby="pay-title" data-close="pay-back" hidden>
+
+      <header class="msg-header">
+        <button type="button" class="msg-back" id="pay-back" aria-label="Avbryt och gå tillbaka">‹</button>
+        <div class="msg-contact">
+          <span class="msg-name" id="pay-title">Ny betalning</span>
+          <span class="msg-sub">Överföring</span>
+        </div>
+      </header>
+
+      <!-- Steg 1: betalningen fylls i -->
+      <div class="pay-step" id="pay-form">
+        <div class="pay-body">
+          <p class="pay-scenario">
+            Scenario: någon som sa sig vara från banken ringde och bad dig flytta
+            dina pengar till ett "säkert konto".
+          </p>
+          <dl class="pay-fields">
+            <div class="pay-field">
+              <dt>Till</dt>
+              <dd><strong>Säkerhetskonto</strong><span>9025-114 778 32 · Ny mottagare</span></dd>
+            </div>
+            <div class="pay-field">
+              <dt>Belopp</dt>
+              <dd><strong class="pay-amount">15 000 kr</strong></dd>
+            </div>
+            <div class="pay-field">
+              <dt>Meddelande</dt>
+              <dd><strong>Säkra pengar</strong></dd>
+            </div>
+          </dl>
+        </div>
+        <div class="msg-actions">
+          <button type="button" class="button button-full" id="pay-submit">Betala 15 000 kr</button>
+        </div>
+      </div>
+
+      <!-- Steg 2: pausen, med konkreta skäl (riktlinje 1) -->
+      <div class="pay-step" id="pay-pause" hidden>
+        <div class="pay-body">
+          <div class="pause-head">
+            <span class="pause-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </span>
+            <h2 id="pause-title">Vänta lite innan du betalar</h2>
+            <p id="pause-lead">Vi har pausat betalningen på 15 000 kr. Du bestämmer själv, men ta en stund att tänka efter.</p>
+          </div>
+
+          <div class="fraud-alert pause-alert" role="alert">
+            <div class="fraud-alert-head">
+              <svg class="alert-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 1 21h22L12 2zm1 15h-2v2h2v-2zm0-8h-2v6h2V9z"/></svg>
+              <strong id="pause-why">Därför pausade vi</strong>
+            </div>
+            <ul class="pause-reasons" id="pause-reasons">
+              <li>Mottagaren är ny. Du har aldrig betalat till kontot förut.</li>
+              <li>Beloppet är mycket större än du brukar föra över.</li>
+              <li>Du pratade nyss i telefon med ett okänt nummer.</li>
+              <li>Bedragare som låtsas vara banken ber ofta dig att "säkra" pengar.</li>
+            </ul>
+            <div class="alert-actions">
+              <button type="button" class="speak-btn" data-speak="#pause-title, #pause-lead, #pause-why, #pause-reasons">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                <span class="speak-label">Läs upp</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Fråga någon innan du betalar: betrodd person eller banken -->
+          <h3 class="group-title">Fråga innan du betalar</h3>
+          <ul class="contact-list pay-contacts">
+            <li>
+              <button type="button" class="contact-item" id="pay-ask">
+                <span class="contact-avatar" aria-hidden="true">S</span>
+                <span class="contact-info"><strong>Son</strong><span>Din betrodda person</span></span>
+                <span class="contact-action">Fråga</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="contact-item" id="pay-call-bank">
+                <span class="contact-avatar bank-svg" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg>
+                </span>
+                <span class="contact-info"><strong>Din bank</strong><span>Officiellt nummer, från ditt bankkort</span></span>
+                <span class="contact-action">Ring</span>
+              </button>
+            </li>
+          </ul>
+          <p class="pay-notified" id="pay-notified" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+            <span>Son har fått ett meddelande om att du ringer banken.</span>
+          </p>
+        </div>
+        <div class="msg-actions">
+          <button type="button" class="button button-full pay-cancel">Avbryt betalningen</button>
+          <button type="button" class="button button-full button-ghost pay-continue" id="pay-continue">Fortsätt ändå</button>
+        </div>
+      </div>
+
+      <!-- Steg 3: frågan till den betrodda personen -->
+      <div class="pay-step" id="pay-ask-step" hidden>
+        <div class="pay-body">
+          <div class="ask-head">
+            <span class="contact-avatar ask-avatar" aria-hidden="true">S</span>
+            <h2>Son</h2>
+            <p>Din betrodda person</p>
+          </div>
+
+          <div class="bubble bubble-out">
+            Hej! Jag håller på att föra över 15 000 kr till ett nytt konto efter
+            ett samtal från "banken". Kan du titta på det innan jag betalar?
+          </div>
+
+          <div class="check-loading" id="ask-waiting">
+            <span class="spinner" aria-hidden="true"></span>
+            <p>Väntar på svar från Son …</p>
+          </div>
+
+          <div class="ask-reply" id="ask-reply" hidden>
+            <div class="bubble" id="ask-reply-text">
+              Betala inte! Banken ber aldrig om sånt. Lägg på om de ringer igen,
+              jag ringer dig nu.
+            </div>
+            <button type="button" class="speak-btn speak-light" data-speak="#ask-reply-text">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <span class="speak-label">Läs upp</span>
+            </button>
+          </div>
+        </div>
+        <div class="msg-actions">
+          <button type="button" class="button button-full pay-cancel">Avbryt betalningen</button>
+          <button type="button" class="button button-full button-secondary" id="pay-call-son">Ring Son</button>
+          <button type="button" class="button button-full button-secondary" id="pay-call-bank-2">Ring din bank</button>
+          <button type="button" class="button button-full button-ghost pay-continue">Fortsätt ändå</button>
+        </div>
+      </div>
+
+      <!-- Ring banken: Son meddelas samtidigt (går att stänga av) -->
+      <div class="risk-sheet" id="bank-sheet" role="dialog" aria-modal="true" aria-labelledby="bank-title" data-close="bank-cancel" hidden>
+        <div class="risk-sheet-inner">
+          <h3 id="bank-title">Ring din bank</h3>
+          <p class="sheet-intro">Vi ringer det officiella numret från ditt bankkort.</p>
+
+          <label class="switch-row notify-row">
+            <span class="row-text"><strong>Meddela Son</strong><span>Så att Son vet vad som händer</span></span>
+            <input type="checkbox" role="switch" class="switch" id="notify-son" checked>
+          </label>
+
+          <div class="bubble bubble-out notify-preview" id="notify-preview">
+            Hej! Jag har pausat en betalning på 15 000 kr som kändes konstig.
+            Jag ringer banken nu för att kolla.
+          </div>
+
+          <button type="button" class="button button-full" id="bank-call">Ring banken</button>
+          <button type="button" class="button button-full button-ghost" id="bank-cancel">Avbryt</button>
+        </div>
+      </div>
+
+    </div>
+
     <!-- Kontakta en betrodd person: glider upp (används från sms och Kolla bedrägeri) -->
-    <div class="risk-sheet" id="trusted-sheet" hidden>
+    <div class="risk-sheet" id="trusted-sheet" role="dialog" aria-modal="true" aria-labelledby="trusted-title" data-close="trusted-close" hidden>
       <div class="risk-sheet-inner">
-        <h3>Fråga någon du litar på</h3>
+        <h3 id="trusted-title">Fråga någon du litar på</h3>
         <p class="sheet-intro">
           Vi skickar meddelandet till personen du väljer, så att ni kan
           bedöma det tillsammans. Länken skickas inte vidare.
@@ -422,7 +723,7 @@
           </li>
           <li>
             <button type="button" class="contact-item" data-name="Bankens kundtjänst">
-              <span class="contact-avatar bank" aria-hidden="true">🏦</span>
+              <span class="contact-avatar bank-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg></span>
               <span class="contact-info"><strong>Bankens kundtjänst</strong><span>Officiellt nummer</span></span>
               <span class="contact-action">Ring</span>
             </button>
@@ -433,11 +734,19 @@
     </div>
 
     <!-- Kort bekräftelse efter avslutat samtal -->
-    <div class="toast" id="toast" hidden></div>
+    <div class="toast" id="toast" aria-hidden="true" hidden></div>
+    <div class="sr-only" id="sr-live" role="status" aria-live="polite"></div>
 
   </div>
 
   <script>
+    // ===== Tillgänglighet: läs upp statusmeddelanden (WCAG 4.1.3) =====
+    const srLive = document.getElementById("sr-live");
+    function announce(message) {
+      srLive.textContent = "";
+      setTimeout(() => { srLive.textContent = message; }, 50);
+    }
+
     // ===== Samtalsprototyp med bedrägerivarning =====
 
     const callScreen = document.getElementById("call-screen");
@@ -498,7 +807,8 @@
       clearTimeout(toastTimer);
       toast.textContent = message;
       toast.hidden = false;
-      toastTimer = setTimeout(() => { toast.hidden = true; }, 2500);
+      announce(message);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 5000);
     }
 
     acceptBtn.addEventListener("click", answerCall);
@@ -521,12 +831,14 @@
 
     let notifTimer = null;
 
-    // Visa notisen högst upp (försvinner av sig själv efter 8 sekunder)
+    // Visa notisen högst upp
     function showSmsNotif() {
       msgScreen.hidden = true;
       smsNotif.hidden = false;
       clearTimeout(notifTimer);
-      notifTimer = setTimeout(() => { smsNotif.hidden = true; }, 8000);
+      // Ingen tidsgräns (WCAG 2.2.1): notisen ligger kvar tills man trycker på den
+      announce("Nytt sms från okänt nummer. Varning: möjligt bedrägeri.");
+      smsNotif.focus(); // nås direkt med tangentbord (WCAG 2.4.3)
     }
 
     // Tryck på notisen: öppna meddelandet med varningen
@@ -547,6 +859,7 @@
     });
     msgSafe.addEventListener("click", () => {
       msgScreen.classList.add("trusted");
+      msgScreen.focus();
       showToast("Varningen dold för den här avsändaren");
     });
     msgReadMore.addEventListener("click", () => { msgSheet.hidden = false; });
@@ -561,7 +874,7 @@
     trustedBtn.addEventListener("click", () => { trustedSheet.hidden = false; });
     trustedClose.addEventListener("click", () => { trustedSheet.hidden = true; });
 
-    document.querySelectorAll(".contact-item").forEach((item) => {
+    document.querySelectorAll("#trusted-sheet .contact-item").forEach((item) => {
       item.addEventListener("click", () => {
         const name = item.dataset.name;
         trustedSheet.hidden = true;
@@ -580,11 +893,13 @@
     const headerBack = document.getElementById("header-back");
     const tabs       = document.querySelectorAll(".tab[data-view]");
     const views = {
+      lar:           document.getElementById("view-lar"),
       kolla:         document.getElementById("view-kolla"),
       profil:        document.getElementById("view-profil"),
       installningar: document.getElementById("view-installningar"),
     };
     const TITLES = {
+      lar: "Lär dig",
       kolla: "Kolla bedrägeri",
       profil: "Profil",
       installningar: "Inställningar",
@@ -596,7 +911,13 @@
     function showView(name) {
       currentView = name;
       for (const [key, el] of Object.entries(views)) el.hidden = key !== name;
-      tabs.forEach((t) => t.classList.toggle("active", t.dataset.view === name));
+      tabs.forEach((t) => {
+        const on = (t.dataset.view || null) === name;
+        t.classList.toggle("active", on);
+        if (on) t.setAttribute("aria-current", "page");
+        else t.removeAttribute("aria-current");
+      });
+      document.querySelector(".app-content").hidden = !!name;
       appTitle.textContent = name ? TITLES[name] : HOME_TITLE;
       headerBack.hidden = !name;
       if (name === "kolla") resetCheck();
@@ -604,7 +925,7 @@
 
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        const name = tab.dataset.view;
+        const name = tab.dataset.view || null; // Hem = null
         showView(currentView === name ? null : name);
       });
     });
@@ -683,6 +1004,11 @@
         reasons: ["Ingen länk, betalning eller begäran om koder"] };
     }
 
+    function syncPicked() {
+      pickItems.forEach((b) => b.setAttribute("aria-pressed", b.classList.contains("selected")));
+    }
+    syncPicked();
+
     let selectedItem = null;
     let checkTimer = null;
 
@@ -691,6 +1017,7 @@
       selectedItem = null;
       checkText.value = "";
       pickItems.forEach((b) => b.classList.remove("selected"));
+      syncPicked();
       checkStart.disabled = true;
       checkPick.hidden = false;
       checkLoading.hidden = true;
@@ -702,6 +1029,7 @@
         selectedItem = btn.dataset.item;
         checkText.value = "";
         pickItems.forEach((b) => b.classList.toggle("selected", b === btn));
+        syncPicked();
         checkStart.disabled = false;
       });
     });
@@ -710,6 +1038,7 @@
       if (checkText.value.trim()) {
         selectedItem = null;
         pickItems.forEach((b) => b.classList.remove("selected"));
+      syncPicked();
       }
       checkStart.disabled = !selectedItem && !checkText.value.trim();
     });
@@ -734,6 +1063,8 @@
         return li;
       }));
       resultReport.hidden = r.level === "low";
+      resultCard.setAttribute("tabindex", "-1");
+      resultCard.focus();
     }
 
     resultReport.addEventListener("click", () => {
@@ -762,6 +1093,261 @@
 
     document.getElementById("setting-large-text").addEventListener("change", (e) => {
       document.documentElement.style.fontSize = e.target.checked ? "19px" : "";
+    });
+
+    // ===== Högriskbetalning: paus och fråga en betrodd person (riktlinje 3) =====
+
+    const payScreen   = document.getElementById("pay-screen");
+    const payForm     = document.getElementById("pay-form");
+    const payPause    = document.getElementById("pay-pause");
+    const payAskStep  = document.getElementById("pay-ask-step");
+    const payContinue = document.getElementById("pay-continue");
+    const askWaiting  = document.getElementById("ask-waiting");
+    const askReply    = document.getElementById("ask-reply");
+    const payPauseOn  = document.getElementById("setting-pay-pause");
+
+    const PAUSE_SECONDS = 10;
+    let payCountdown = null;
+    let askTimer = null;
+
+    function showPayStep(step) {
+      [payForm, payPause, payAskStep].forEach((s) => { s.hidden = s !== step; });
+      const heading = step.querySelector("h2") || step;
+      heading.setAttribute("tabindex", "-1");
+      heading.focus();
+    }
+
+    function showPay() {
+      closePay();
+      document.getElementById("bank-sheet").hidden = true;
+      document.getElementById("pay-notified").hidden = true;
+      showPayStep(payForm);
+      payScreen.hidden = false;
+    }
+
+    function closePay() {
+      clearInterval(payCountdown);
+      clearTimeout(askTimer);
+      payScreen.hidden = true;
+    }
+
+    // Pausen: "Fortsätt ändå" går att trycka på först efter en kort stund
+    function startPause() {
+      showPayStep(payPause);
+      let left = PAUSE_SECONDS;
+      payContinue.disabled = true;
+      payContinue.textContent = `Fortsätt ändå (${left})`;
+      clearInterval(payCountdown);
+      payCountdown = setInterval(() => {
+        left--;
+        if (left > 0) {
+          payContinue.textContent = `Fortsätt ändå (${left})`;
+        } else {
+          clearInterval(payCountdown);
+          payContinue.disabled = false;
+          payContinue.textContent = "Fortsätt ändå";
+        }
+      }, 1000);
+    }
+
+    // Fråga den förvalda betrodda personen
+    function askTrusted() {
+      clearInterval(payCountdown);
+      showPayStep(payAskStep);
+      askWaiting.hidden = false;
+      askReply.hidden = true;
+      askTimer = setTimeout(() => {
+        askWaiting.hidden = true;
+        askReply.hidden = false;
+        announce("Son svarade: " + document.getElementById("ask-reply-text").textContent.trim());
+      }, 3000);
+    }
+
+    document.getElementById("simulate-pay").addEventListener("click", showPay);
+    document.getElementById("pay-submit").addEventListener("click", () => {
+      if (payPauseOn.checked) {
+        startPause();
+      } else {
+        closePay();
+        showToast("Betalningen på 15 000 kr skickades");
+      }
+    });
+    document.getElementById("pay-ask").addEventListener("click", askTrusted);
+    document.getElementById("pay-call-son").addEventListener("click", () => {
+      showToast("Ringer Son …");
+    });
+    // Ring banken på det officiella numret, aldrig ett nummer från samtalet.
+    // Son meddelas samtidigt, om användaren inte stänger av det.
+    const bankSheet     = document.getElementById("bank-sheet");
+    const notifySon     = document.getElementById("notify-son");
+    const notifyPreview = document.getElementById("notify-preview");
+    const payNotified   = document.getElementById("pay-notified");
+
+    ["pay-call-bank", "pay-call-bank-2"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", () => {
+        notifySon.checked = true;
+        notifyPreview.hidden = false;
+        bankSheet.hidden = false;
+      });
+    });
+    notifySon.addEventListener("change", () => {
+      notifyPreview.hidden = !notifySon.checked;
+    });
+    document.getElementById("bank-cancel").addEventListener("click", () => {
+      bankSheet.hidden = true;
+    });
+    document.getElementById("bank-call").addEventListener("click", () => {
+      bankSheet.hidden = true;
+      if (notifySon.checked) {
+        payNotified.hidden = false;
+        showToast("Ringer banken. Son är meddelad");
+      } else {
+        showToast("Ringer din bank …");
+      }
+    });
+    document.getElementById("pay-back").addEventListener("click", () => {
+      closePay();
+      showToast("Betalningen avbröts. Inga pengar skickades");
+    });
+    document.querySelectorAll(".pay-cancel").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        closePay();
+        showToast("Betalningen avbröts. Inga pengar skickades");
+      });
+    });
+    // Användaren har alltid sista ordet
+    document.querySelectorAll(".pay-continue").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        closePay();
+        showToast("Betalningen på 15 000 kr skickades");
+      });
+    });
+
+    // ===== Uppläsning av varningar (riktlinje 5) =====
+    // Använder webbläsarens inbyggda talsyntes. Ingen text skickas iväg.
+
+    const canSpeak = "speechSynthesis" in window;
+    let speakingBtn = null;
+
+    function setSpeaking(btn, on) {
+      btn.classList.toggle("speaking", on);
+      btn.querySelector(".speak-label").textContent = on ? "Sluta läsa" : "Läs upp";
+    }
+
+    function stopSpeech() {
+      if (!canSpeak) return;
+      speechSynthesis.cancel();
+      if (speakingBtn) setSpeaking(speakingBtn, false);
+      speakingBtn = null;
+    }
+
+    function speak(btn) {
+      // Varje rubrik, stycke och listpunkt blir en egen mening, så att rösten pausar
+      const parts = [];
+      document.querySelectorAll(btn.dataset.speak).forEach((el) => {
+        const blocks = el.querySelectorAll("p, li, h2, h3, h4");
+        (blocks.length ? [...blocks] : [el]).forEach((b) => {
+          parts.push(b.textContent.replace(/\s+/g, " ").trim());
+        });
+      });
+      const text = parts
+        .filter(Boolean)
+        .map((t) => (/[.!?…”"]$/.test(t) ? t : t + "."))
+        .join(" ");
+      if (!text) return;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "sv-SE";
+      utter.rate = 0.9; // lite långsammare, lättare att hänga med
+      const voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith("sv"));
+      if (voice) utter.voice = voice;
+      utter.onend = () => {
+        if (speakingBtn === btn) { setSpeaking(btn, false); speakingBtn = null; }
+      };
+      speakingBtn = btn;
+      setSpeaking(btn, true);
+      speechSynthesis.speak(utter);
+    }
+
+    if (!canSpeak) {
+      document.querySelectorAll(".speak-btn").forEach((b) => { b.hidden = true; });
+    }
+
+    // Tryck på Läs upp: starta eller stoppa. Tryck på någon annan knapp: sluta läsa.
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn || !canSpeak) return;
+      if (btn.classList.contains("speak-btn")) {
+        const wasThis = speakingBtn === btn;
+        stopSpeech();
+        if (!wasThis) speak(btn);
+      } else {
+        stopSpeech();
+      }
+    });
+
+    // ===== Tillgänglighet: dialoger (WCAG 2.1.1, 2.1.2, 2.4.3, 4.1.2) =====
+    // När en dialog visas: fokus flyttas in i den, allt bakom blir "inert"
+    // (går inte att nå med tangentbord eller skärmläsare) och Escape stänger.
+    // När den stängs: fokus går tillbaka dit man var.
+
+    const dialogStack = [];
+    const returnFocus = new Map();
+    let inertEls = [];
+
+    function updateInert() {
+      inertEls.forEach((el) => { el.inert = false; });
+      inertEls = [];
+      const top = dialogStack[dialogStack.length - 1];
+      let node = top;
+      while (node && node.parentElement && node !== document.body) {
+        for (const sib of node.parentElement.children) {
+          if (sib === node || sib.tagName === "SCRIPT" || sib.id === "sr-live" || sib.inert) continue;
+          sib.inert = true;
+          inertEls.push(sib);
+        }
+        node = node.parentElement;
+      }
+    }
+
+    function focusSafely(el) {
+      if (el && document.contains(el) && !el.closest("[hidden]") && !el.closest("[inert]") && el !== document.body) {
+        el.focus();
+        return true;
+      }
+      return false;
+    }
+
+    const dialogObserver = new MutationObserver((mutations) => {
+      for (const { target: dlg } of mutations) {
+        if (!dlg.hidden && !dialogStack.includes(dlg)) {
+          returnFocus.set(dlg, document.activeElement);
+          dialogStack.push(dlg);
+          updateInert();
+          dlg.setAttribute("tabindex", "-1");
+          dlg.focus();
+        } else if (dlg.hidden && dialogStack.includes(dlg)) {
+          dialogStack.splice(dialogStack.indexOf(dlg), 1);
+          updateInert();
+          const back = returnFocus.get(dlg);
+          returnFocus.delete(dlg);
+          if (!focusSafely(back)) {
+            focusSafely(dialogStack[dialogStack.length - 1]) || appTitle.focus();
+          }
+        }
+      }
+    });
+    document.querySelectorAll('[role="dialog"]').forEach((dlg) => {
+      dialogObserver.observe(dlg, { attributes: true, attributeFilter: ["hidden"] });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const top = dialogStack[dialogStack.length - 1];
+      const closeBtn = top && document.getElementById(top.dataset.close);
+      if (closeBtn && !closeBtn.hidden) {
+        e.preventDefault();
+        closeBtn.click();
+      }
     });
 
     // Samtalet kommer in automatiskt en sekund efter att sidan öppnats
